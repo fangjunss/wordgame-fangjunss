@@ -1,30 +1,24 @@
-# Crosscurrent 本地验收
+# Crosscurrent 本地验收与投稿预检
 
-核查日期：2026-12-04。未正式投稿，无服务器评分，不宣称报名完成。
+核查日期：2026-12-04。尚未正式提交，无 make.fun 受理回执或服务器评分。
 
-## 已实际运行
+## 游戏验证
 
-- Node 22.18.0：11 项规则测试通过；main.ts 构建成功。另在系统 Node 24.16.0 同样通过。
-- 桌面 Chrome / Playwright：11 组浏览器检查通过；无 pageerror；外部运行请求为零。测试真实点击和键盘操作，不注入游戏状态。
-- 完整游戏序列：STREAM、RAIN、TIDE、COAST、SAIL、SHORE，随后购买提示并用 Enter 提交；加速浏览器测试时钟触发正常倒计时结束，校对结算分数及 7 个词的数量。
-- 暂停和教程冻结时间；同种子重开清零并恢复 3:00；800px、390px 页面无横向溢出。
-- 60 个种子各运行 12 次有效提示链；每次都存在可用跨岸词。
-- 三张真实截图：1280×800；01-crossing.jpg 109209 字节、02-start.jpg 93278 字节、03-finish.jpg 73990 字节，均小于 256 KiB。
-- 构建输出 out/game、out/screenshots、out/dossier.json。vendor/makefun-game.ts 与官方 starter 原件相同；serve.ts 保持官方原件。
+- Node 24.16.0 下 `npm test` 通过 11/11 项规则测试；先前 Node 22.18.0 运行也通过。
+- 桌面 Chrome / Playwright 通过 11 组流程检查：真实字母交互、无效词反馈、计分与换岸、键盘撤销、暂停和教程、提示、计时结束、同种子重开、800px 与 390px 无横向溢出。页面错误和外部运行请求均为 0。
+- 截图为真实浏览器页面，开始、游玩与结算各一张，均为 1280×800 且小于 256 KiB。
 
-## 官方 check
+## Kit 99 官方 check
 
-使用本机完整原生 JSONL 路径，运行官方 CLI check --repo wordgame-fangjunss --worktree --transcripts <原生会话文件> --json。完整报告在本地忽略目录 output/check-final.json，未把原生日志加入 Git。
+- 本地命令使用当前 bounty Kit 99、已推送 Git commit 与真实 Superbot 会话 bundle。最近一次报告时间：2026-12-04 07:54:38 UTC；`ok: true`，`failed: []`。
+- Transcript 检查通过：1 个原生会话、11 个含文字的助手回合、运行记录匹配、两份 AGENTS.md 已收集；会话对应 87.4% 的计入行。
+- 会话本身不含系统提示。按 Kit 的允许方式用 `--gap system-prompt` 记录原因，官方 check 接受该 gap 并确认仍具投稿资格。
+- 官方说明本地无评分器。Gitleaks 未安装，Kit 只运行内建脱敏；服务器仍会运行自己的检测。
 
-代码静态检查已通过：env.import、env.local_read、env.subprocess、env.db_path、env.upload、transcripts_present、git_source、source_third_party_ratio、frontend_templated、license_mit、readme_badges、license_contamination 均为 pass。
+## 身份与提交状态
 
-仅两项仍为 fail：
-
-1. thinking_turns：官方解析到 1 个含文字或思考的 assistant 回合，最低要求 5 个，还缺 4 个。大量真实工具回合不计入。必须通过后续真实说明与验证积累；不能伪造、补写或把代码注释当历史回复。当前游戏完成不等于记录资格通过。
-2. transcripts_run_record：直接检查原生 JSONL 时，没有旁置 makefun-run.json 或正式 bundle 的 manifest.run。现阶段没有为越过门槛猜写模型、用量或系统提示，也没有打包或上传会话。正式投稿前须基于完整实际开发会话及真实元数据生成官方运行记录，再重新 check。
-
-不把这两个记录问题描述为游戏 bug，也不把它们忽略为已通过。用户仍保留最终投稿及重新投稿的批准权。
-
-## 限制
-
-词表是原创精选，不是完整英文词典。3–8 字母与现有 24 枚字母会限制可用单词。隐藏标签页或浏览器窗口失焦时自动暂停。截图展示的是实际游玩状态，计时测试通过浏览器时钟加速，未声称人工等待了完整三分钟。没有联网积分榜和账号功能。
+- make.fun CLI 的只读账户查询返回 `handle: fangjunss`；奖励账户有已关联的签名钱包。
+- GitHub API 登录名为 `fangjunss`，与公开仓库所有者一致。仓库于 2026-12-04 07:02:16 UTC 创建，比赛开放时间为 2026-12-02 19:40:12 UTC。当前 main 提交已推送。
+- 实时比赛 API 返回 `status: open`、截止 `2026-12-06T20:00:00.000Z`、`entryFeesUsd: 0.00`，奖励池 `$100.00`，前十名有奖。
+- 本地 check 将公开性、账户所有权、创建时间、远端提交和重复作品留给服务器在提交时核验；公开性、创建日期、GitHub 登录名与远端提交已独立确认。重复快照只有服务器能确认。
+- 会话 bundle 仅保存在本机；使用 `--no-superbot-attest`，没有发送会话或账户记忆到 Superbot。正式上传仍需用户批准。
