@@ -1,6 +1,6 @@
-# Crosscurrent 本地验收与投稿预检
+# Crosscurrent 本地验收与投稿状态
 
-核查日期：2026-12-04。尚未正式提交，无 make.fun 受理回执或服务器评分。
+核查日期：2026-12-04。
 
 ## 游戏验证
 
@@ -8,17 +8,18 @@
 - 桌面 Chrome / Playwright 通过 11 组流程检查：真实字母交互、无效词反馈、计分与换岸、键盘撤销、暂停和教程、提示、计时结束、同种子重开、800px 与 390px 无横向溢出。页面错误和外部运行请求均为 0。
 - 截图为真实浏览器页面，开始、游玩与结算各一张，均为 1280×800 且小于 256 KiB。
 
-## Kit 99 官方 check
+## Kit 103 官方 check
 
-- 本地命令使用当前 bounty Kit 99、已推送 Git commit 与真实 Superbot 会话 bundle。一份官方报告时间：2026-12-04 07:54:38 UTC；`ok: true`，`failed: []`。
-- Transcript 检查通过：1 个原生会话、11 个含文字的助手回合、运行记录匹配、两份 AGENTS.md 已收集；会话对应 87.4% 的计入行。
-- 会话本身不含系统提示。按 Kit 的允许方式用 `--gap system-prompt` 记录原因，官方 check 接受该 gap 并确认仍具投稿资格。
-- 官方说明本地无评分器。Gitleaks 未安装，Kit 只运行内建脱敏；服务器仍会运行自己的检测。
+- 使用当前 Kit 103、公开仓库和 commit 9b0225b847286343209345ff4135fa1516a90693，命令含 `--transcripts`；本地结果 `ok: true`、`failed: []`。
+- Transcript 检查：1 个 Superbot 会话、431 条消息、211 个工具结果；13 个含正文的 assistant turns；494/565 行可复现（87.4%）；run record 匹配。system-prompt 原生缺项有声明。
+- Kit 提醒本机未安装 gitleaks，服务器仍运行自己的扫描。服务器安全审计后来通过。
 
-## 身份与提交状态
+## 正式提交与服务器状态
 
-- make.fun CLI 的只读账户查询返回 `handle: fangjunss`；奖励账户有已关联的签名钱包。
-- GitHub API 登录名为 `fangjunss`，与公开仓库所有者一致。仓库于 2026-12-04 07:02:16 UTC 创建，比赛开放时间为 2026-12-02 19:40:12 UTC。当前 main 提交已推送。
-- 实时比赛 API 返回 `status: open`、截止 `2026-12-06T20:00:00.000Z`、`entryFeesUsd: 0.00`，奖励池 `$100.00`，前十名有奖。
-- 本地 check 将公开性、账户所有权、创建时间、远端提交和重复作品留给服务器在提交时核验；公开性、创建日期、GitHub 登录名与远端提交已独立确认。重复快照只有服务器能确认。
-- 会话 bundle 仅保存在本机；使用 `--no-superbot-attest`，没有发送会话或账户记忆到 Superbot。正式上传仍需用户批准。
+- 账户：make.fun `handle: fangjunss`。签名与 payout 钱包是 Codex MakeFun 代理钱包 2FRoqTTk9K3SXPXxnX3YPSqKQU9GcvP4xBBcD1NDMMju。
+- 仓库 https://github.com/fangjunss/wordgame-fangjunss 为公开仓库，所有者为 fangjunss；创建时间 2026-12-04T07:02:16.000Z。提交 commit 9b0225b847286343209345ff4135fa1516a90693。
+- 正式 submission ID：01a24074-267c-725b-8116-978bf1a01928；服务器接收时间 2026-12-04T09:48:03.573Z；标题 Crosscurrent。
+- 上传 transcript bundle SHA-256：ffa9aa57524389c559a5c2efab487812275e3471d4f6f797dc3ac1de9c9b40f0。签名消息承诺了同一 bundle hash。
+- 服务器所有资格与有效性检查均通过，包括账户钱包、签名、配额、仓库归属/公开性/创建时间、commit、去重、许可证、敏感信息扫描、安全审计、README 和 transcript 检查。system-prompt gap 是被接受的 note，entry 保持奖励资格。
+- 当前 `stage: scored`、`round: 1`、`outcome: null`。该状态不含可见分数或最终排名。该条目从盲评 Round 2 计入，cutoff 为 2026-12-05T11:53:24.000Z；最终截止为 2026-12-06T20:00:00.000Z，结果尚未公布。
+- 前一次使用主绑定钱包 E4mN 的签名尝试返回 HTTP 422 `Entry signature does not verify`，`submission_id: null`，未受理也未计入额度；随后依用户选择使用 2FR 钱包成功提交。
