@@ -10,7 +10,7 @@
 
 ## Kit 99 官方 check
 
-- 本地命令使用当前 bounty Kit 99、已推送 Git commit 与真实 Superbot 会话 bundle。最近一次报告时间：2026-12-04 07:54:38 UTC；`ok: true`，`failed: []`。
+- 本地命令使用当前 bounty Kit 99、已推送 Git commit 与真实 Superbot 会话 bundle。一份官方报告时间：2026-12-04 07:54:38 UTC；`ok: true`，`failed: []`。
 - Transcript 检查通过：1 个原生会话、11 个含文字的助手回合、运行记录匹配、两份 AGENTS.md 已收集；会话对应 87.4% 的计入行。
 - 会话本身不含系统提示。按 Kit 的允许方式用 `--gap system-prompt` 记录原因，官方 check 接受该 gap 并确认仍具投稿资格。
 - 官方说明本地无评分器。Gitleaks 未安装，Kit 只运行内建脱敏；服务器仍会运行自己的检测。
